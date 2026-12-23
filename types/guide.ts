@@ -1,4 +1,5 @@
 export interface GuideRecord {
+  comparison?: string[][];
   slug: string;
   category: string; // matches a ToolCategory, e.g. "calculators"
   title: string;

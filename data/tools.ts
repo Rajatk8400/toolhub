@@ -1,8 +1,10 @@
+import { creativeTools } from "./creative";
 import { ToolRecord } from "@/types/tool";
 
 // Seed content. Every entry here is genuinely written, not filler.
 // Add more by following this exact shape — see README "Adding a new tool".
 export const tools: ToolRecord[] = [
+  ...creativeTools,
   {
     slug: "percentage-calculator",
     category: "calculators",

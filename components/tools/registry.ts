@@ -3,6 +3,10 @@ import dynamic from "next/dynamic";
 // Client components are lazy-loaded per tool page so the JS bundle
 // for one tool never loads on another tool's page.
 export const componentRegistry: Record<string, ReturnType<typeof dynamic>> = {
+  CatalogMaker: dynamic(() => import("./CatalogMaker")),
+  CarouselMaker: dynamic(() => import("./CarouselMaker")),
+  QrMaker: dynamic(() => import("./QrMaker")),
+  WhatsAppMaker: dynamic(() => import("./WhatsAppMaker")),
   PercentageCalculator: dynamic(() => import("./PercentageCalculator")),
   AgeCalculator: dynamic(() => import("./AgeCalculator")),
   CgpaToPercentage: dynamic(() => import("./CgpaToPercentage")),

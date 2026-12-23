@@ -131,6 +131,7 @@ export default function Footer() {
         {/* Bottom Credits & Copyright Bar */}
         <div className="mt-12 border-t border-gray-100 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
           <p>© {new Date().getFullYear()} ToolArena. All rights reserved.</p>
+          <a className="font-medium text-blue-700 hover:underline" href="mailto:rajat7961@gmail.com">rajat7961@gmail.com</a>
 
           <p className="font-medium text-gray-700">
             Designed &amp; Developed by Rajat Kashyap

@@ -1,6 +1,8 @@
+import { publishing } from "./publishing";
 import { GuideRecord } from "@/types/guide";
 
 export const guides: GuideRecord[] = [
+  ...publishing,
   {
     slug: "how-to-calculate-percentage",
     category: "calculators",

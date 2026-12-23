@@ -16,6 +16,10 @@ export const metadata = pageMetadata(
   "Compress PDFs and images, calculate EMI and GST, format JSON or count words. Find free online tools for study, work and everyday tasks. No signup needed.",
 );
 const POPULAR_SLUGS = [
+  "catalogue-maker",
+  "carousel-maker",
+  "qr-code-generator",
+  "whatsapp-link-generator",
   "percentage-calculator",
   "emi-calculator",
   "gst-calculator",
@@ -27,7 +31,6 @@ const POPULAR_SLUGS = [
   "word-counter",
   "age-calculator",
   "discount-calculator",
-  "attendance-calculator",
 ];
 
 const WHY_FEATURES = [
@@ -100,7 +103,7 @@ export default function Home() {
               Free online tools<br /><span className="text-blue-600">&amp; calculators</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
-              Shrink a PDF, calculate your EMI or format JSON. Pick a tool and get straight to work.
+              Design a catalogue, build a carousel or compress a PDF. Find the right tool and get straight to work.
             </p>
             <div className="mt-6 min-h-36 sm:min-h-28">
               <SearchBox placeholder="Search PDF, GST, JSON…" />

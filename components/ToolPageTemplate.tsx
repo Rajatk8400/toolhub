@@ -12,6 +12,7 @@ import FavoriteButton from "@/components/FavoriteButton";
 import { absoluteUrl } from "@/lib/config/site";
 
 export default function ToolPageTemplate({ tool }: { tool: ToolRecord }) {
+  const studio = ["CatalogMaker", "CarouselMaker"].includes(tool.component);
   const category = getCategory(tool.category)?.name ?? tool.category;
   const reading = guides
     .filter(
@@ -104,7 +105,7 @@ export default function ToolPageTemplate({ tool }: { tool: ToolRecord }) {
             {tool.toolName}
           </span>
         </nav>
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className={studio ? "grid gap-6" : "grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_300px]"}>
           <div className="min-w-0">
             <header className="mb-5">
               <div className="flex items-center justify-between gap-3">
@@ -210,7 +211,7 @@ export default function ToolPageTemplate({ tool }: { tool: ToolRecord }) {
             </article>
             <AdSlot position="in-content" />
           </div>
-          <aside className="grid min-w-0 gap-5" aria-label="More resources">
+          <aside className={studio ? "grid min-w-0 gap-5 sm:grid-cols-3" : "grid min-w-0 gap-5"} aria-label="More resources">
             <div className="tool-links">
               <h2>On this page</h2>
               {tool.howToUse && tool.howToUse.length > 0 && <a href="#instructions">How to use</a>}

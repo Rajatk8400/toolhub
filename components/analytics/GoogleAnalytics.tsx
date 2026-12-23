@@ -1,22 +1,20 @@
-"use client";
-
-import Script from "next/script";
-
 export default function GoogleAnalytics() {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-ES26NF72G4";
-  if (!gaId) return null;
-
+  const id = process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-ES26NF72G4";
+  if (!/^G-[A-Z0-9]+$/.test(id)) return null;
   return (
     <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`
+      <script
+        id="ga4-init"
+        dangerouslySetInnerHTML={{
+          __html: `
           window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
+          function gtag(){window.dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${gaId}');
-        `}
-      </Script>
+          gtag('config', '${id}');
+        `,
+        }}
+      />
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />
     </>
   );
 }
