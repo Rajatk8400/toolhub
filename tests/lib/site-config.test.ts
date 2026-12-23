@@ -67,28 +67,12 @@ describe("Site Configuration & URL Migration", () => {
     }
   });
 
-  it("static sitemap.xml and public/sitemap.xml exist and use only the new canonical hostname", () => {
-    const rootSitemapPath = path.resolve(process.cwd(), "sitemap.xml");
-    const publicSitemapPath = path.resolve(
-      process.cwd(),
-      "public",
-      "sitemap.xml"
-    );
-
-    expect(fs.existsSync(rootSitemapPath)).toBe(true);
-    expect(fs.existsSync(publicSitemapPath)).toBe(true);
-
-    const rootContent = fs.readFileSync(rootSitemapPath, "utf-8");
-    const publicContent = fs.readFileSync(publicSitemapPath, "utf-8");
-
-    expect(rootContent).toContain("<loc>https://toolarena-ecru.vercel.app</loc>");
-    expect(rootContent).not.toContain("toolhub");
-    expect(rootContent).not.toContain("https://toolarena.vercel.app");
-
-    expect(publicContent).toContain(
-      "<loc>https://toolarena-ecru.vercel.app</loc>"
-    );
-    expect(publicContent).not.toContain("toolhub");
-    expect(publicContent).not.toContain("https://toolarena.vercel.app");
+  it("keeps the XML export in sync without shadowing the Next.js sitemap route", () => {
+    process.env.NEXT_PUBLIC_SITE_URL = CANONICAL_SITE_ORIGIN;
+    expect(fs.existsSync(path.resolve("public/sitemap.xml"))).toBe(false);
+    const xml = fs.readFileSync(path.resolve("sitemap.xml"), "utf-8");
+    const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (match) => match[1]);
+    expect(urls).toEqual(sitemap().map((entry) => entry.url));
+    expect(urls).toContain(CANONICAL_SITE_ORIGIN);
   });
 });

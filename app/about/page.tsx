@@ -1,12 +1,14 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl } from "@/lib/config/site";
 
 export const metadata: Metadata = {
-  title: "About ToolArena",
-  description:
+  ...pageMetadata(
+    "/about",
+    "About ToolArena",
     "ToolArena is an all-in-one online tools platform designed to make everyday digital tasks easier, faster and more accessible.",
-  alternates: { canonical: "/about" },
+  ),
 };
 
 export default function AboutPage() {

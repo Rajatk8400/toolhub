@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { categories } from "@/data/categories";
@@ -7,9 +8,11 @@ import { toolCollections } from "@/data/collections";
 import { absoluteUrl } from "@/lib/config/site";
 
 export const metadata: Metadata = {
-  title: "Sitemap - ToolArena",
-  description: "Every page on ToolArena, organized by category — tools, calculators, collections, guides, and more.",
-  alternates: { canonical: "/sitemap" },
+  ...pageMetadata(
+    "/sitemap",
+    "Sitemap - ToolArena",
+    "Every page on ToolArena, organized by category — tools, calculators, collections, guides, and more.",
+  ),
 };
 
 export default function HtmlSitemapPage() {

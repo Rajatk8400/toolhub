@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { tools } from "@/data/tools";
@@ -8,15 +9,11 @@ import AdSlot from "@/components/ads/AdSlot";
 import { absoluteUrl } from "@/lib/config/site";
 
 export const metadata: Metadata = {
-  title: "All Online Tools - Complete Directory | ToolArena",
-  description:
+  ...pageMetadata(
+    "/tools",
+    "All Online Tools - Complete Directory | ToolArena",
     "Browse the complete directory of free online tools on ToolArena: calculators, student utilities, developer formatters, converters, SEO tools, and PDF utilities.",
-  alternates: { canonical: "/tools" },
-  openGraph: {
-    title: "All Online Tools - Free Digital Utilities | ToolArena",
-    description:
-      "Explore over 100+ free online tools and calculators on ToolArena. Fast, client-side, and no signup needed.",
-  },
+  ),
 };
 
 export default function AllToolsPage() {

@@ -1,10 +1,13 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - ToolArena",
-  description: "How ToolArena handles data: what we collect, what we don't, and how tools process your input.",
-  alternates: { canonical: "/privacy-policy" },
+  ...pageMetadata(
+    "/privacy-policy",
+    "Privacy Policy - ToolArena",
+    "How ToolArena handles data: what we collect, what we don't, and how tools process your input.",
+  ),
   robots: "noindex, follow",
 };
 

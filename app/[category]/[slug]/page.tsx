@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { tools, getToolBySlug } from "@/data/tools";
@@ -18,21 +19,8 @@ export async function generateMetadata({
 
   const url = `/${tool.category}/${tool.slug}`;
   return {
-    title: tool.metaTitle,
-    description: tool.metaDescription,
-    alternates: { canonical: url },
+    ...pageMetadata(url, tool.metaTitle, tool.metaDescription),
     robots: tool.indexable ? "index, follow" : "noindex, nofollow",
-    openGraph: {
-      title: tool.metaTitle,
-      description: tool.metaDescription,
-      url,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: tool.metaTitle,
-      description: tool.metaDescription,
-    },
   };
 }
 

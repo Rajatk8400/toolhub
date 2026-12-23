@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,9 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = getGuideBySlug(slug);
   if (!guide) return {};
   return {
-    title: guide.metaTitle,
-    description: guide.metaDescription,
-    alternates: { canonical: `/guides/${guide.slug}` },
+    ...pageMetadata(`/guides/${guide.slug}`, guide.metaTitle, guide.metaDescription, true),
     robots: guide.indexable ? "index, follow" : "noindex, nofollow",
   };
 }

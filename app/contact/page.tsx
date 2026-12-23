@@ -1,12 +1,15 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { absoluteUrl } from "@/lib/config/site";
 
 export const metadata: Metadata = {
-  title: "Contact ToolArena",
-  description: "Get in touch with the ToolArena team — report a bug, suggest a tool, or flag an error.",
-  alternates: { canonical: "/contact" },
+  ...pageMetadata(
+    "/contact",
+    "Contact ToolArena",
+    "Get in touch with the ToolArena team — report a bug, suggest a tool, or flag an error.",
+  ),
 };
 
 export default function ContactPage() {

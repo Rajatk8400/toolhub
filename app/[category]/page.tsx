@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,20 +21,7 @@ export async function generateMetadata({
   const cat = getCategory(category);
   if (!cat) return {};
   return {
-    title: cat.metaTitle,
-    description: cat.metaDescription,
-    alternates: { canonical: `/${cat.slug}` },
-    openGraph: {
-      title: cat.metaTitle,
-      description: cat.metaDescription,
-      url: `/${cat.slug}`,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: cat.metaTitle,
-      description: cat.metaDescription,
-    },
+    ...pageMetadata(`/${cat.slug}`, cat.metaTitle, cat.metaDescription),
   };
 }
 

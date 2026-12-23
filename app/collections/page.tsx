@@ -1,20 +1,16 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { toolCollections } from "@/data/collections";
 import ToolCollectionsGrid from "@/components/ToolCollectionsGrid";
 import AdSlot from "@/components/ads/AdSlot";
 import { absoluteUrl } from "@/lib/config/site";
 
 export const metadata: Metadata = {
-  title: "Tool Collections - Curated Toolkits & Workspaces",
-  description:
+  ...pageMetadata(
+    "/collections",
+    "Tool Collections - Curated Toolkits & Workspaces",
     "Explore curated collections of online tools on ToolArena: Student Toolkit, Business & Finance Toolkit, Developer Toolkit, SEO Toolkit, and PDF/Image Toolkit.",
-  alternates: { canonical: "/collections" },
-  openGraph: {
-    title: "Tool Collections - Curated Online Toolkits | ToolArena",
-    description:
-      "Explore curated suites of online tools on ToolArena designed for specific workflows and tasks.",
-  },
+  ),
 };
 
 export default function CollectionsIndexPage() {

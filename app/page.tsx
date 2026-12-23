@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { tools } from "@/data/tools";
 import SearchBox from "@/components/SearchBox";
@@ -9,7 +10,11 @@ import FavoriteToolsSection from "@/components/FavoriteToolsSection";
 import AdSlot from "@/components/ads/AdSlot";
 import { guides } from "@/data/guides";
 
-// High-demand popular tools requested in spec
+export const metadata = pageMetadata(
+  "/",
+  "Free Online Tools, Calculators & Converters | ToolArena",
+  "Compress PDFs and images, calculate EMI and GST, format JSON or count words. Find free online tools for study, work and everyday tasks. No signup needed.",
+);
 const POPULAR_SLUGS = [
   "percentage-calculator",
   "emi-calculator",
@@ -44,7 +49,7 @@ const WHY_FEATURES = [
   {
     icon: "🎯",
     title: "All-in-One Arena",
-    desc: "Calculators, converters, developers tools, SEO utilities, and PDF editors in one ecosystem.",
+    desc: "Calculators, converters, developer tools, SEO utilities, and PDF editors in one ecosystem.",
   },
   {
     icon: "📱",
@@ -84,45 +89,28 @@ export default function Home() {
 
   return (
     <main>
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-gray-200/80 bg-gradient-to-b from-white via-blue-50/20 to-white py-16 md:py-24">
-        <div className="mx-auto max-w-4xl px-4 text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-700 shadow-2xs">
-            <span className="flex h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
-            <span>Over 100+ Free Online Tools &amp; Calculators</span>
+      <section className="arena-hero">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 lg:grid-cols-[1.3fr_1fr] lg:py-16">
+          <div className="relative z-10 min-w-0">
+            <p className="flex items-center gap-2 text-sm font-semibold text-blue-800">
+              <span className="size-2 rounded-full bg-emerald-500" />
+              {tools.length} free tools · No sign-up
+            </p>
+            <h1 className="mt-5 text-[clamp(2.4rem,5vw,4rem)] leading-[1.05] font-extrabold tracking-[-0.055em] text-slate-950">
+              Free online tools<br /><span className="text-blue-600">&amp; calculators</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
+              Shrink a PDF, calculate your EMI or format JSON. Pick a tool and get straight to work.
+            </p>
+            <div className="mt-6 min-h-36 sm:min-h-28">
+              <SearchBox placeholder="Search PDF, GST, JSON…" />
+            </div>
+            <div className="flex flex-wrap items-center gap-3 text-xs min-[375px]:gap-5 min-[375px]:text-sm font-semibold">
+              <Link href="/tools" className="rounded-xl bg-blue-600 px-3 min-[375px]:px-5 py-3 text-white shadow-md shadow-blue-600/15 hover:bg-blue-700">Explore all tools →</Link>
+              <Link href="/collections" className="text-blue-800 hover:underline">Browse collections</Link>
+            </div>
           </div>
-
-          {/* Main Headline */}
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-gray-950 sm:text-5xl md:text-6xl">
-            Free Online Tools, Calculators &amp; Utilities
-          </h1>
-
-          {/* Supporting Text */}
-          <p className="mx-auto mt-5 max-w-2xl text-base md:text-lg text-gray-600 leading-relaxed">
-            ToolArena brings useful calculators, converters, SEO tools, developer utilities, PDF tools, image tools, text tools and everyday online utilities together in one fast and easy-to-use platform.
-          </p>
-
-          {/* Prominent Hero Search */}
-          <div className="mx-auto mt-8 max-w-2xl">
-            <SearchBox placeholder="Search calculators, PDF tools, SEO tools, developer tools..." />
-          </div>
-
-          {/* CTAs */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/tools"
-              className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 hover:shadow-md transition"
-            >
-              Explore All Tools
-            </Link>
-            <Link
-              href="/collections"
-              className="inline-flex items-center justify-center rounded-xl border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 shadow-2xs hover:bg-gray-50 hover:text-gray-900 transition"
-            >
-              Browse Collections
-            </Link>
-          </div>
+          <div className="arena-art" aria-hidden="true" />
         </div>
       </section>
 
@@ -140,7 +128,7 @@ export default function Home() {
               Popular Tools
             </h2>
             <p className="mt-1 text-sm text-gray-500">
-              The most frequently used calculators, converters, and digital utilities.
+              Quick access to everyday tasks.
             </p>
           </div>
           <Link

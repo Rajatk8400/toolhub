@@ -1,10 +1,13 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import GuidesList from "@/components/GuidesList";
 
 export const metadata: Metadata = {
-  title: "Guides - Free How-To Guides for Calculators, Students & More",
-  description: "Practical, step-by-step guides covering calculators, student tools, image and PDF tips, and more.",
-  alternates: { canonical: "/guides" },
+  ...pageMetadata(
+    "/guides",
+    "How-to Guides for Calculators, PDFs and Images",
+    "Practical, step-by-step guides covering calculators, student tools, image and PDF tips, and more.",
+  ),
 };
 
 export default function GuidesIndexPage() {

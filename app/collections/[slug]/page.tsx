@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,20 +25,7 @@ export async function generateMetadata({
   if (!col) return {};
 
   return {
-    title: col.metaTitle,
-    description: col.metaDescription,
-    alternates: { canonical: `/collections/${col.slug}` },
-    openGraph: {
-      title: col.metaTitle,
-      description: col.metaDescription,
-      url: `/collections/${col.slug}`,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: col.metaTitle,
-      description: col.metaDescription,
-    },
+    ...pageMetadata(`/collections/${col.slug}`, col.metaTitle, col.metaDescription),
   };
 }
 

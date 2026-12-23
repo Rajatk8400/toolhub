@@ -1,10 +1,13 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy - ToolArena",
-  description: "Which cookies ToolArena sets, what they're for, and how to control them.",
-  alternates: { canonical: "/cookie-policy" },
+  ...pageMetadata(
+    "/cookie-policy",
+    "Cookie Policy - ToolArena",
+    "Which cookies ToolArena sets, what they're for, and how to control them.",
+  ),
   robots: "noindex, follow",
 };
 

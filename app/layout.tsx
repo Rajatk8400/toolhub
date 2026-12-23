@@ -3,7 +3,7 @@ import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import AdsenseScript from "@/components/ads/AdsenseScript";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getSiteUrl, SITE_CONFIG } from "@/lib/config/site";
+import { getSiteUrl } from "@/lib/config/site";
 import "./globals.css";
 
 const siteUrl = getSiteUrl();

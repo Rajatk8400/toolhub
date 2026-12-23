@@ -1,10 +1,13 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "DMCA / Content Policy - ToolArena",
-  description: "How to report copyright infringement or other content concerns on ToolArena.",
-  alternates: { canonical: "/dmca" },
+  ...pageMetadata(
+    "/dmca",
+    "DMCA / Content Policy - ToolArena",
+    "How to report copyright infringement or other content concerns on ToolArena.",
+  ),
   robots: "noindex, follow",
 };
 

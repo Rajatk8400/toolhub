@@ -1,10 +1,13 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Disclaimer - ToolArena",
-  description: "Important limitations on ToolArena's calculators, converters, and informational content.",
-  alternates: { canonical: "/disclaimer" },
+  ...pageMetadata(
+    "/disclaimer",
+    "Disclaimer - ToolArena",
+    "Important limitations on ToolArena's calculators, converters, and informational content.",
+  ),
   robots: "noindex, follow",
 };
 

@@ -57,7 +57,7 @@ function inlineFormat(text: string): string {
 }
 
 export default function MarkdownPreviewer() {
-  const [markdown, setMarkdown] = useState("# Heading\n\nSome **bold** and *italic* text with a [link](https://example.com).\n\n- Item one\n- Item two");
+  const [markdown, setMarkdown] = useState("## Heading\n\nSome **bold** and *italic* text with a [link](https://example.com).\n\n- Item one\n- Item two");
 
   const html = useMemo(() => renderMarkdown(markdown), [markdown]);
 

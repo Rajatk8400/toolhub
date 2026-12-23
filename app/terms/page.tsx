@@ -1,10 +1,13 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions - ToolArena",
-  description: "The terms governing use of ToolArena's free online tools and content.",
-  alternates: { canonical: "/terms" },
+  ...pageMetadata(
+    "/terms",
+    "Terms & Conditions - ToolArena",
+    "The terms governing use of ToolArena's free online tools and content.",
+  ),
   robots: "noindex, follow",
 };
 

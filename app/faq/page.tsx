@@ -1,11 +1,14 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl } from "@/lib/config/site";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions - ToolArena",
-  description: "Common questions about using ToolArena's free online tools, calculators, and student utilities.",
-  alternates: { canonical: "/faq" },
+  ...pageMetadata(
+    "/faq",
+    "Frequently Asked Questions - ToolArena",
+    "Common questions about using ToolArena's free online tools, calculators, and student utilities.",
+  ),
 };
 
 const faqs = [

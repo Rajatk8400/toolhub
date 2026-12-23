@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 410" fill="none">
+  <defs>
+    <linearGradient id="case" x2=".7" y2="1"><stop stop-color="#729fff"/><stop offset=".45" stop-color="#3968fa"/><stop offset="1" stop-color="#253cc8"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#162664"/><stop offset="1" stop-color="#30489d"/></linearGradient>
+    <linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#68f4d1"/><stop offset="1" stop-color="#09b4a0"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dy="14" dx="2" stdDeviation="12" flood-color="#133c9c" flood-opacity=".21"/></filter>
+    <g id="key"><rect y="4" width="43" height="40" rx="11" fill="#a9c6ff"/><rect width="43" height="40" rx="11" fill="white"/></g>
+    <path id="star" d="M0-14Q1-1 14 0Q1 1 0 14Q-1 1-14 0Q-1-1 0-14"/>
+  </defs>
+  <circle cx="245" cy="202" r="174" fill="#dce8ff"/>
+  <circle cx="245" cy="202" r="194" stroke="#9cbcff" stroke-dasharray="4 9"/>
+  <g transform="translate(129 57) rotate(10 110 140)" filter="url(#shadow)">
+    <rect y="10" width="224" height="284" rx="36" fill="#182bb3"/>
+    <rect width="224" height="284" rx="36" fill="url(#case)" stroke="#93baff" stroke-width="2"/>
+    <rect x="19" y="20" width="186" height="74" rx="19" fill="url(#glass)" stroke="#94bcff"/>
+    <text x="184" y="73" text-anchor="end" fill="#b6ffed" font-family="monospace" font-size="44" font-weight="700">1,024</text>
+    <g transform="translate(24 110)">
+      <use href="#key"/><use href="#key" x="55"/><use href="#key" x="110"/>
+      <use href="#key" y="54"/><use href="#key" x="55" y="54"/><use href="#key" x="110" y="54"/>
+      <use href="#key" y="108"/><rect x="55" y="112" width="98" height="40" rx="11" fill="#008e8a"/><rect x="55" y="108" width="98" height="40" rx="11" fill="url(#mint)"/>
+      <g stroke="#2747b0" stroke-width="4" stroke-linecap="round">
+        <path d="M13 20h17M21.5 12v16M68 20h17M125 13l14 14m0-14-14 14M13 74h17m-9-8h1m-1 16h1M70 81l14-14m-14 0h1m12 14h1M125 74h14M14 122l14 14m0-14-14 14"/>
+        <path d="M93 124h22m-22 9h22" stroke="white"/>
+      </g>
+    </g>
+  </g>
+  <g filter="url(#shadow)" transform="translate(20 117) rotate(-13)">
+    <rect width="113" height="96" rx="21" fill="white"/>
+    <rect x="9" y="9" width="95" height="78" rx="15" fill="#a6e9ff"/>
+    <circle cx="78" cy="30" r="11" fill="#ffbe47"/>
+    <path d="M9 67 38 33 84 87H24Q9 87 9 72Z" fill="#11bba7"/>
+    <path d="M36 87 74 49 104 76Q101 87 89 87Z" fill="#087c90"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(331 220) rotate(12)">
+    <rect width="107" height="96" rx="24" fill="#ff825c"/>
+    <path d="M33 33 18 48 33 63M74 33 89 48 74 63M60 26 47 70" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(42 268) rotate(-9)">
+    <path d="M0 16Q0 0 16 0H58L86 28V89Q86 105 70 105H16Q0 105 0 89Z" fill="white"/>
+    <path d="M58 0V18Q58 28 68 28H86" fill="#ffc2ce"/>
+    <rect x="-8" y="43" width="80" height="40" rx="10" fill="#ed4166"/>
+    <text x="32" y="71" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="23" fill="white">PDF</text>
+  </g>
+  <use href="#star" x="389" y="65" fill="#3862fc"/><use href="#star" x="139" y="28" fill="#ff9951"/><use href="#star" x="318" y="373" fill="#17b9a6"/>
+</svg>
