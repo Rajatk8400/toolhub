@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { PDFDocument, degrees } from "pdf-lib";
 
 export default function RotatePdf() {
   const [file, setFile] = useState<File | null>(null);
@@ -25,6 +24,7 @@ export default function RotatePdf() {
     setError(null);
     try {
       const bytes = await file.arrayBuffer();
+      const { PDFDocument, degrees } = await import("pdf-lib");
       const doc = await PDFDocument.load(bytes);
       for (const page of doc.getPages()) {
         const current = page.getRotation().angle;

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { PDFDocument } from "pdf-lib";
 
 export default function MergePdf() {
   const [files, setFiles] = useState<File[]>([]);
@@ -31,6 +30,7 @@ export default function MergePdf() {
     if (files.length < 2) return;
     setWorking(true);
     try {
+      const { PDFDocument } = await import("pdf-lib");
       const merged = await PDFDocument.create();
       for (const file of files) {
         const bytes = await file.arrayBuffer();

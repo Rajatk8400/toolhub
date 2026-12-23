@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { jsPDF } from "jspdf";
 import { analytics } from "@/lib/analytics/track";
 
 export default function CompressPdf() {
@@ -35,9 +34,11 @@ export default function CompressPdf() {
     try {
       // Dynamic import: pdfjs-dist is only needed client-side and is fairly large, so it
       // shouldn't be in the initial bundle for every tool page.
-      const pdfjsLib = await import("pdfjs-dist");
+      const [pdfjsLib, { jsPDF }] = await Promise.all([
+        import("pdfjs-dist/legacy/build/pdf.mjs"), import("jspdf"),
+      ]);
       pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-        "pdfjs-dist/build/pdf.worker.min.mjs",
+        "pdfjs-dist/legacy/build/pdf.worker.min.mjs",
         import.meta.url
       ).toString();
 
@@ -144,7 +145,7 @@ export default function CompressPdf() {
         <strong>How this works:</strong> each page is rendered to an image and recompressed as JPEG, which is
         why this works especially well on scanned or image-heavy PDFs. The tradeoff: text in the output is
         part of the image rather than selectable text, unlike the original file — for a text-heavy document
-        where you need to keep searchable/selectable text, this isn't the right tool. Processing happens
+        where you need to keep searchable/selectable text, choose a lossless PDF tool. Processing happens
         entirely in your browser; the file is never uploaded.
       </p>
     </div>

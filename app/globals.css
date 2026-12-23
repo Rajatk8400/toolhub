@@ -79,3 +79,49 @@ body {
   .arena-hero h1 { font-size: clamp(1.85rem, 8.4vw, 2.75rem); }
   .arena-hero input { font-size: 16px; }
 }
+
+.workbench {
+  background: radial-gradient(ellipse 860px 380px at 80% 0%, #dceaff, transparent),
+    linear-gradient(#f0f6ff, #f8fafc 550px);
+  overflow-wrap: anywhere;
+}
+.tool-panel, .tool-copy, .tool-links {
+  background: white;
+  border: 1px solid #dfe7f2;
+  border-radius: 20px;
+  box-shadow: 0 5px 18px #17397506;
+}
+.tool-panel {
+  border-color: #bfceeb;
+  box-shadow: 0 12px 35px -12px #2954af29;
+}
+.tool-panel > div:first-child {
+  border: 0;
+  box-shadow: none;
+  border-radius: inherit;
+  padding: clamp(16px, 3vw, 30px);
+}
+.tool-panel :is(input, select, textarea) { max-width: 100%; min-width: 0; }
+.tool-panel :is(input, select, textarea):focus-visible { outline-offset: 2px; }
+.tool-panel :is(canvas, img, video) { max-width: 100%; }
+.tool-panel pre { overflow-x: auto; }
+.tool-copy { margin-top: 28px; padding: clamp(18px, 3vw, 32px); }
+.tool-copy h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; }
+.tool-links { padding: 18px; }
+.tool-links h2 { font-weight: 700; color: #102142; margin: 0 6px 10px; }
+.tool-links a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 6px;
+  font-size: .9rem;
+  font-weight: 500;
+  color: #374b6d;
+  border-top: 1px solid #edf1f7;
+}
+.tool-links svg { color: #265be8; flex-shrink: 0; }
+.tool-links a:hover { color: #1654cd; background: #f6f9ff; }
+@media (max-width: 639px) {
+  .tool-panel :is(input, textarea, select) { font-size: 16px; }
+  .tool-panel button { min-height: 40px; }
+}

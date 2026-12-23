@@ -10,14 +10,18 @@ export type AdPosition =
   | "homepage-bottom"
   | "category-bottom";
 
-const SLOT_ENV_KEYS: Record<AdPosition, string> = {
-  "in-content": "NEXT_PUBLIC_ADSENSE_SLOT_IN_CONTENT",
-  "below-tool-result": "NEXT_PUBLIC_ADSENSE_SLOT_BELOW_TOOL",
-  sidebar: "NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR",
-  "in-guide": "NEXT_PUBLIC_ADSENSE_SLOT_IN_GUIDE",
-  "homepage-bottom": "NEXT_PUBLIC_ADSENSE_SLOT_HOMEPAGE",
-  "category-bottom": "NEXT_PUBLIC_ADSENSE_SLOT_CATEGORY",
-};
+// Next inlines only literal NEXT_PUBLIC_* accesses in browser bundles.
+function getSlot(position: AdPosition) {
+  const slots: Record<AdPosition, string | undefined> = {
+    "in-content": process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_CONTENT,
+    "below-tool-result": process.env.NEXT_PUBLIC_ADSENSE_SLOT_BELOW_TOOL,
+    sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR,
+    "in-guide": process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_GUIDE,
+    "homepage-bottom": process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOMEPAGE,
+    "category-bottom": process.env.NEXT_PUBLIC_ADSENSE_SLOT_CATEGORY,
+  };
+  return slots[position] || slots["in-content"];
+}
 
 declare global {
   interface Window {
@@ -40,18 +44,16 @@ export default function AdSlot({
   className?: string;
 }) {
   const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
-  const envKey = SLOT_ENV_KEYS[position];
-  const slot =
-    process.env[envKey as keyof NodeJS.ProcessEnv] ||
-    process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_CONTENT;
+  const slot = getSlot(position);
   const showPlaceholders = process.env.NEXT_PUBLIC_SHOW_AD_PLACEHOLDERS === "true";
   const insRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
-    if (!client || !slot) return;
+    if (!client || !slot || !insRef.current || insRef.current.dataset.requested) return;
     try {
       window.adsbygoogle = window.adsbygoogle || [];
       window.adsbygoogle.push({});
+      insRef.current.dataset.requested = "true";
     } catch {
       // AdSense blocked or not loaded yet — fail silently, never break the page
     }
@@ -70,7 +72,8 @@ export default function AdSlot({
   }
 
   return (
-    <div className={`my-6 overflow-hidden rounded-xl bg-gray-50/50 p-2 text-center ${className}`}>
+    <div className={`my-8 min-h-[280px] rounded-xl bg-gray-50/50 p-2 text-center ${className}`}>
+      <span className="mb-2 block text-xs text-slate-500">Advertisements</span>
       <ins
         ref={insRef}
         className="adsbygoogle block"

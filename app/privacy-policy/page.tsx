@@ -43,7 +43,10 @@ export default function PrivacyPolicyPage() {
               <strong>Local preferences:</strong> Favorite tools and recently used tools are saved exclusively in your browser&apos;s localStorage. This information is private to your device and never sent to our servers.
             </li>
             <li>
-              <strong>Advertising:</strong> If Google AdSense is enabled, Google and its advertising partners may use cookies to serve non-intrusive ads based on web visits.
+              <strong>Advertising:</strong> If Google AdSense is enabled, Google and other vendors may use cookies to show ads based on visits to this and other sites. Read{" "}
+              <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>{" "}
+              or manage personalized advertising in{" "}
+              <a className="underline" href="https://myadcenter.google.com/">My Ad Center</a>.
             </li>
           </ul>
         </section>

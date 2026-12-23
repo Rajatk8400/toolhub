@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { PDFDocument } from "pdf-lib";
 
 interface Meta {
   title: string;
@@ -26,6 +25,7 @@ export default function PdfMetadataViewer() {
     setError(null);
     try {
       const bytes = await f.arrayBuffer();
+      const { PDFDocument } = await import("pdf-lib");
       const doc = await PDFDocument.load(bytes);
       setMeta({
         title: doc.getTitle() || "—",

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { PDFDocument, rgb, degrees, StandardFonts } from "pdf-lib";
 
 export default function WatermarkPdf() {
   const [file, setFile] = useState<File | null>(null);
@@ -26,6 +25,7 @@ export default function WatermarkPdf() {
     setError(null);
     try {
       const bytes = await file.arrayBuffer();
+      const { PDFDocument, rgb, degrees, StandardFonts } = await import("pdf-lib");
       const doc = await PDFDocument.load(bytes);
       const font = await doc.embedFont(StandardFonts.HelveticaBold);
       for (const page of doc.getPages()) {

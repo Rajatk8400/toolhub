@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { jsPDF } from "jspdf";
 
 interface ImgFile {
   file: File;
@@ -30,21 +29,28 @@ export default function JpgToPdf() {
 
   const removeAt = (i: number) => setImages((prev) => prev.filter((_, idx) => idx !== i));
 
-  const generate = () => {
+  const generate = async () => {
     if (images.length === 0) return;
-    const doc = new jsPDF({ unit: "px" });
-    images.forEach((img, i) => {
-      const el = new Image();
-      el.src = img.dataUrl;
-      const pageWidth = doc.internal.pageSize.getWidth();
-      const pageHeight = doc.internal.pageSize.getHeight();
-      const ratio = Math.min(pageWidth / el.width || 1, pageHeight / el.height || 1);
-      const w = (el.width || pageWidth) * (ratio || 1);
-      const h = (el.height || pageHeight) * (ratio || 1);
-      if (i > 0) doc.addPage();
-      doc.addImage(img.dataUrl, img.file.type === "image/png" ? "PNG" : "JPEG", 0, 0, w || pageWidth, h || pageHeight);
-    });
-    doc.save("converted.pdf");
+    setError(null);
+    try {
+      const { jsPDF } = await import("jspdf");
+      const doc = new jsPDF({ unit: "px" });
+      for (const [i, img] of images.entries()) {
+        const el = new Image();
+        el.src = img.dataUrl;
+        await el.decode();
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const ratio = Math.min(pageWidth / el.naturalWidth, pageHeight / el.naturalHeight);
+        const w = el.naturalWidth * ratio;
+        const h = el.naturalHeight * ratio;
+        if (i > 0) doc.addPage();
+        doc.addImage(img.dataUrl, img.file.type === "image/png" ? "PNG" : "JPEG", 0, 0, w, h);
+      }
+      doc.save("converted.pdf");
+    } catch {
+      setError("Could not create the PDF. Check your images and try again.");
+    }
   };
 
   return (

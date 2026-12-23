@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { PDFDocument } from "pdf-lib";
 
 export default function PdfPageOrganizer() {
   const [file, setFile] = useState<File | null>(null);
@@ -20,6 +19,7 @@ export default function PdfPageOrganizer() {
     setFile(f);
     try {
       const bytes = await f.arrayBuffer();
+      const { PDFDocument } = await import("pdf-lib");
       const doc = await PDFDocument.load(bytes);
       const count = doc.getPageCount();
       setPageCount(count);
@@ -46,6 +46,7 @@ export default function PdfPageOrganizer() {
     setError(null);
     try {
       const bytes = await file.arrayBuffer();
+      const { PDFDocument } = await import("pdf-lib");
       const src = await PDFDocument.load(bytes);
       const out = await PDFDocument.create();
       const pages = await out.copyPages(src, order);

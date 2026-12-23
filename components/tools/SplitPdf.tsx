@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { PDFDocument } from "pdf-lib";
 
 export default function SplitPdf() {
   const [file, setFile] = useState<File | null>(null);
@@ -20,6 +19,7 @@ export default function SplitPdf() {
     setFile(f);
     try {
       const bytes = await f.arrayBuffer();
+      const { PDFDocument } = await import("pdf-lib");
       const doc = await PDFDocument.load(bytes);
       setPageCount(doc.getPageCount());
     } catch {
@@ -54,6 +54,7 @@ export default function SplitPdf() {
     setError(null);
     try {
       const bytes = await file.arrayBuffer();
+      const { PDFDocument } = await import("pdf-lib");
       const src = await PDFDocument.load(bytes);
       const indices = parseRange(range, pageCount);
       if (indices.length === 0) {
